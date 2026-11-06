@@ -1,0 +1,45 @@
+# Lazygit 自定义版本下载
+
+这里保存已验证的可执行发行包，方便在新机器上安装。
+源码位于 [`no-custom-patch-on-enter`](https://github.com/Yeatsflee/lazygit/tree/no-custom-patch-on-enter) 分支。
+
+| 版本 | 平台 | 下载 | 校验 |
+| --- | --- | --- | --- |
+| `24c3b7da` | Linux x86_64 / amd64（静态链接） | [发行包](https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/24c3b7da/lazygit-24c3b7da-linux-amd64.tar.gz) | [SHA256SUMS](https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/24c3b7da/SHA256SUMS) |
+
+## 在新机器上安装
+
+确认 `uname -sm` 输出为 `Linux x86_64`。在 Bash 中执行：
+
+```bash
+(
+  set -eu
+  download_dir=$(mktemp -d)
+  cd "$download_dir"
+  download_url=https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/24c3b7da
+  curl -fL "$download_url/lazygit-24c3b7da-linux-amd64.tar.gz" -o lazygit-24c3b7da-linux-amd64.tar.gz
+  curl -fL "$download_url/SHA256SUMS" -o SHA256SUMS
+  sha256sum -c SHA256SUMS
+  tar -xzf lazygit-24c3b7da-linux-amd64.tar.gz
+  sudo install -m 755 lazygit /usr/local/bin/.lazygit-24c3b7da.new
+  sudo mv -f /usr/local/bin/.lazygit-24c3b7da.new /usr/local/bin/lazygit
+  /usr/local/bin/lazygit --version
+)
+```
+
+如果机器上已安装其他版本，请先备份原来的可执行文件。
+预期版本为 `24c3b7da`，完整源码提交为 `24c3b7da630a205574359f5109a3658f46798f01`。
+macOS 和 ARM 需要对应平台的构建，不能使用此包。
+
+## 已包含的自定义功能
+
+- 在 2、4 区，`o` 与 Enter 一样进入文件或目录。
+- 在 0、2、4 区浏览时：`p` 返回父级，`Ctrl-O` / `Ctrl-I` 后退和前进，`Ctrl-U` / `Ctrl-D` 翻半页，`gg` / `G` 跳到顶部和底部。
+- `Ctrl-I` 和 Tab 在这些浏览区域使用相同的前进操作。
+- 在 2 区文件目录树和 4 区进入本地提交后的文件目录树：`za` 切换折叠，`zc` / `zo` 折叠和展开当前目录，`zM` / `zR` 全部折叠和展开。
+- 这两处目录树中，`zz` 调用原来的 `z` 操作（默认是撤销）。平铺列表及其他区域保留单个 `z` 的原行为。
+
+个人布局和配置不包含在发行包内。如需与旧机器完全一致，请另行同步自己的 `~/.config/lazygit/config.yml`。
+`lg` 是 shell 别名；新机器可在 shell 配置中添加 `alias lg='lazygit'`。
+
+发行包包含原项目的 LICENSE。构建说明见版本目录内的 `RELEASE_NOTES.md`。
