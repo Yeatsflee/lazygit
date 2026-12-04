@@ -5,6 +5,7 @@
 
 | 版本 | 平台 | 下载 | 校验 |
 | --- | --- | --- | --- |
+| `cffa4a06` | Linux x86_64 / amd64（静态链接） | [发行包](https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/cffa4a06/lazygit-cffa4a06-linux-amd64.tar.gz) | [SHA256SUMS](https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/cffa4a06/SHA256SUMS) |
 | `24c3b7da` | Linux x86_64 / amd64（静态链接） | [发行包](https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/24c3b7da/lazygit-24c3b7da-linux-amd64.tar.gz) | [SHA256SUMS](https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/24c3b7da/SHA256SUMS) |
 
 ## 在新机器上安装
@@ -16,22 +17,27 @@
   set -eu
   download_dir=$(mktemp -d)
   cd "$download_dir"
-  download_url=https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/24c3b7da
-  curl -fL "$download_url/lazygit-24c3b7da-linux-amd64.tar.gz" -o lazygit-24c3b7da-linux-amd64.tar.gz
+  download_url=https://raw.githubusercontent.com/Yeatsflee/lazygit/binaries/linux-amd64/cffa4a06
+  curl -fL "$download_url/lazygit-cffa4a06-linux-amd64.tar.gz" -o lazygit-cffa4a06-linux-amd64.tar.gz
   curl -fL "$download_url/SHA256SUMS" -o SHA256SUMS
   sha256sum -c SHA256SUMS
-  tar -xzf lazygit-24c3b7da-linux-amd64.tar.gz
-  sudo install -m 755 lazygit /usr/local/bin/.lazygit-24c3b7da.new
-  sudo mv -f /usr/local/bin/.lazygit-24c3b7da.new /usr/local/bin/lazygit
-  /usr/local/bin/lazygit --version
+  tar -xzf lazygit-cffa4a06-linux-amd64.tar.gz
+  mkdir -p "$HOME/.local/bin"
+  install -m 755 lazygit "$HOME/.local/bin/.lazygit-cffa4a06.new"
+  mv -f "$HOME/.local/bin/.lazygit-cffa4a06.new" "$HOME/.local/bin/lazygit"
+  "$HOME/.local/bin/lazygit" --version
 )
 ```
 
 如果机器上已安装其他版本，请先备份原来的可执行文件。
-预期版本为 `24c3b7da`，完整源码提交为 `24c3b7da630a205574359f5109a3658f46798f01`。
+预期版本为 `cffa4a06`，完整源码提交为 `cffa4a06fb09b491f06198e09fa5707df27a555c`。
 macOS 和 ARM 需要对应平台的构建，不能使用此包。
 
+把 `~/.local/bin` 放在 `PATH` 前面。左右对比还需安装 Delta，并合并 [发布说明中的 diff 配置](linux-amd64/cffa4a06/RELEASE_NOTES.md)。
+
 ## 已包含的自定义功能
+
+- 在 2 区选文件或 4 区选提交，按 `0` 进入 diff 区，再按 `s` 来回切换 unified 与左右对比。
 
 - 在 2、4 区，`o` 与 Enter 一样进入文件或目录。
 - 在 0、2、4 区浏览时：`p` 返回父级，`Ctrl-O` / `Ctrl-I` 后退和前进，`Ctrl-U` / `Ctrl-D` 翻半页，`gg` / `G` 跳到顶部和底部。
