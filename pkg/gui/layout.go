@@ -48,6 +48,13 @@ func (gui *Gui) layout(g *gocui.Gui) error {
 		}
 	}
 
+	// A pager may already have formatted the focused diff at its sidebar preview width.
+	focusedView := g.CurrentView()
+	oldDiffWidth := 0
+	if focusedView != nil && (focusedView == gui.Views.Main || focusedView == gui.Views.Secondary) {
+		oldDiffWidth = focusedView.InnerWidth()
+	}
+
 	contextsToRerender := []types.Context{}
 
 	// we assume that the view has already been created.
@@ -177,6 +184,10 @@ func (gui *Gui) layout(g *gocui.Gui) error {
 		if err := gui.onResize(); err != nil {
 			return err
 		}
+	}
+
+	if oldDiffWidth > 0 && oldDiffWidth != focusedView.InnerWidth() && gui.pagerConfig.GetPagerCommand(focusedView.InnerWidth()) != "" {
+		gui.State.ContextMgr.CurrentSide().HandleRenderToMain()
 	}
 
 	for _, context := range contextsToRerender {

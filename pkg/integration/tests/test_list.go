@@ -218,6 +218,7 @@ var tests = []*components.IntegrationTest{
 	diff.DiffCommits,
 	diff.DiffNonStickyRange,
 	diff.IgnoreWhitespace,
+	diff.PagerWidthOnFocus,
 	diff.RenameSimilarityThresholdChange,
 	file.ClickArrowToCollapse,
 	file.CollapseExpand,
