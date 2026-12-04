@@ -771,6 +771,7 @@ keybinding:
   commitFiles:
     checkoutCommitFile: c
   main:
+    cyclePagers: s
     prevHunk: [<left>, h]
     nextHunk: [<right>, l]
     toggleSelectHunk: a

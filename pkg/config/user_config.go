@@ -625,6 +625,7 @@ type KeybindingCommitFilesConfig struct {
 }
 
 type KeybindingMainConfig struct {
+	CyclePagers      Keybinding `yaml:"cyclePagers"`
 	PrevHunk         Keybinding `yaml:"prevHunk"`
 	NextHunk         Keybinding `yaml:"nextHunk"`
 	ToggleSelectHunk Keybinding `yaml:"toggleSelectHunk"`
@@ -1123,6 +1124,7 @@ func GetDefaultConfigForPlatform(platform string) *UserConfig {
 				CheckoutCommitFile: Keybinding{"c"},
 			},
 			Main: KeybindingMainConfig{
+				CyclePagers:      Keybinding{"s"},
 				PrevHunk:         Keybinding{"<left>", "h"},
 				NextHunk:         Keybinding{"<right>", "l"},
 				ToggleSelectHunk: Keybinding{"a"},

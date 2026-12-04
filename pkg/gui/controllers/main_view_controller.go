@@ -31,6 +31,7 @@ func NewMainViewController(
 
 func (self *MainViewController) GetKeybindings(opts types.KeybindingsOpts) []*types.Binding {
 	return []*types.Binding{
+		newCyclePagersBinding(self.c, opts, opts.Config.Main.CyclePagers),
 		{
 			Keys:            opts.GetKeys(opts.Config.Universal.TogglePanel),
 			Handler:         self.togglePanel,

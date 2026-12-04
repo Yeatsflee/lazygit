@@ -20,6 +20,21 @@ git:
 
 The `colorArg` key is for whether you want the `--color=always` arg in your `git diff` command. Some pagers want it set to `always`, others want it set to `never`. The default is `always`, since that's what most pagers need.
 
+To switch between the default unified diff and a side-by-side diff, configure two pagers:
+
+```yaml
+git:
+  pagers:
+    - {}
+    - pager: >-
+        delta --side-by-side --paging=never
+        --file-style=111 --file-decoration-style='111 ul'
+        --hunk-header-style=omit
+        --line-numbers-left-style=111 --line-numbers-right-style=111 --inline-hint-style=111
+```
+
+With a file or commit selected, press `0` to focus its diff, then `s` to cycle between the two layouts.
+
 ## Delta:
 
 ```yaml

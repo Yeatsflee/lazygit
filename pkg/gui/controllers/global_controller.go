@@ -1,11 +1,6 @@
 package controllers
 
-import (
-	"fmt"
-
-	"github.com/jesseduffield/lazygit/pkg/gui/context"
-	"github.com/jesseduffield/lazygit/pkg/gui/types"
-)
+import "github.com/jesseduffield/lazygit/pkg/gui/types"
 
 type GlobalController struct {
 	baseController
@@ -60,13 +55,7 @@ func (self *GlobalController) GetKeybindings(opts types.KeybindingsOpts) []*type
 			Handler:     opts.Guards.NoPopupPanel(self.prevScreenMode),
 			Description: self.c.Tr.PrevScreenMode,
 		},
-		{
-			Keys:              opts.GetKeys(opts.Config.Universal.CyclePagers),
-			Handler:           opts.Guards.NoPopupPanel(self.cyclePagers),
-			GetDisabledReason: self.canCyclePagers,
-			Description:       self.c.Tr.CyclePagers,
-			Tooltip:           self.c.Tr.CyclePagersTooltip,
-		},
+		newCyclePagersBinding(self.c, opts, opts.Config.Universal.CyclePagers),
 		{
 			Keys:              opts.GetKeys(opts.Config.Universal.Return),
 			Handler:           self.escape,
@@ -154,31 +143,6 @@ func (self *GlobalController) nextScreenMode() error {
 
 func (self *GlobalController) prevScreenMode() error {
 	return (&ScreenModeActions{c: self.c}).Prev()
-}
-
-func (self *GlobalController) cyclePagers() error {
-	self.c.State().GetPagerConfig().CyclePagers()
-	currentSide := self.c.Context().CurrentSide()
-	currentKey := self.c.Context().Current().GetKey()
-	if currentSide.GetKey() == currentKey ||
-		currentKey == context.NORMAL_MAIN_CONTEXT_KEY ||
-		currentKey == context.NORMAL_SECONDARY_CONTEXT_KEY {
-		currentSide.HandleRenderToMain()
-	}
-
-	current, total := self.c.State().GetPagerConfig().CurrentPagerIndex()
-	self.c.Toast(fmt.Sprintf("Selected pager %d of %d", current+1, total))
-	return nil
-}
-
-func (self *GlobalController) canCyclePagers() *types.DisabledReason {
-	_, total := self.c.State().GetPagerConfig().CurrentPagerIndex()
-	if total <= 1 {
-		return &types.DisabledReason{
-			Text: self.c.Tr.CyclePagersDisabledReason,
-		}
-	}
-	return nil
 }
 
 func (self *GlobalController) createOptionsMenu() error {

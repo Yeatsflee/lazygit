@@ -212,6 +212,7 @@ var tests = []*components.IntegrationTest{
 	demo.Undo,
 	demo.WorktreeCreateFromBranches,
 	diff.CopyToClipboard,
+	diff.CyclePagersInMainView,
 	diff.Diff,
 	diff.DiffAndApplyPatch,
 	diff.DiffCommits,
